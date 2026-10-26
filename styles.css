@@ -1,0 +1,155 @@
+:root {
+  --bg: #0B0B0F;
+  --surface: #121218;
+  --border: #23232E;
+  --text: #F5F5F7;
+  --muted: #9A9AA5;
+  --accent: #E5484D;
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; gap: 14px; align-items: center; }
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.brand h1 { margin: 0; font-size: 24px; }
+.tagline { margin: 0; color: var(--muted); font-size: 14px; }
+.top-note { color: var(--muted); font-size: 13px; margin: 0; }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 480px) 1fr;
+  gap: 24px;
+  padding: 24px;
+  align-items: start;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+.panel h2 { font-size: 17px; margin: 22px 0 10px; }
+.panel h2:first-child { margin-top: 0; }
+.field { display: block; margin: 10px 0; font-size: 14px; }
+.label { display: block; margin-bottom: 6px; font-size: 14px; }
+input[type="text"], input[type="time"], select, textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+textarea { resize: vertical; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.check, .radio { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 14px; }
+.check input, .radio input { accent-color: var(--accent); }
+.btn {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 9px 14px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn.secondary { background: var(--bg); }
+.btn.danger { color: #ff8a8e; }
+.btn.toggle.active { border-color: var(--accent); color: #fff; box-shadow: inset 0 0 0 1px var(--accent); }
+.btn.large { width: 100%; padding: 13px; font-size: 16px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.inline-row { display: flex; gap: 10px; align-items: end; }
+.inline-row .field { flex: 1; }
+.dropzone {
+  border: 1.5px dashed var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+}
+.dropzone.drag { border-color: var(--accent); background: rgba(229, 72, 77, 0.08); }
+.dropzone p { margin: 4px 0; font-size: 14px; }
+.dropzone input { margin-top: 10px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.center { text-align: center; }
+.composer {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+}
+.msg-list { display: grid; gap: 10px; }
+.msg-row {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+}
+.msg-meta { font-size: 12px; color: var(--muted); }
+.msg-text { margin: 4px 0 8px; white-space: pre-wrap; word-break: break-word; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.row-actions button, .row-actions select {
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.row-actions select { width: auto; margin: 0; }
+.preview-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.status { color: var(--muted); font-size: 14px; text-align: center; margin: 0; }
+.phone-frame {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 36px;
+  background: #000;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+.phone-frame canvas {
+  display: block;
+  width: min(420px, 92vw);
+  height: auto;
+  border-radius: 26px;
+}
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 24px 32px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.footer a { color: var(--text); }
+.footer p { margin: 6px 0; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}
